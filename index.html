@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Không gian</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23F5F5F7' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=12" />
+    <script src="./app.js?v=12" defer></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <span class="trigger-aura" aria-hidden="true"></span>
+      <span id="trigger-ripple" class="water-ripple" aria-hidden="true"></span>
+      <button
+        type="button"
+        id="settings-trigger"
+        class="liquid-btn icon-btn"
+        data-liquid
+        data-pudding
+        data-magnetic
+        aria-label="Mở cài đặt"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="settings-modal"
+      >
+        <span class="droplet-rim-3d" aria-hidden="true"></span>
+        <span class="droplet-shell" aria-hidden="true">
+          <span class="water-dome"></span>
+          <span class="liquid-shine"></span>
+          <span class="liquid-sheen"></span>
+        </span>
+        <svg
+          class="gear-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M10.92 2.56A9.50 9.50 0 0 1 13.08 2.56A1.30 1.30 0 0 1 14.10 3.29L14.94 5.04A1.65 1.65 0 0 0 16.56 5.98L18.49 5.83A1.30 1.30 0 0 1 19.64 6.35A9.50 9.50 0 0 1 20.71 8.21A1.30 1.30 0 0 1 20.59 9.47L19.49 11.06A1.65 1.65 0 0 0 19.49 12.94L20.59 14.53A1.30 1.30 0 0 1 20.71 15.79A9.50 9.50 0 0 1 19.64 17.65A1.30 1.30 0 0 1 18.49 18.17L16.56 18.02A1.65 1.65 0 0 0 14.94 18.96L14.10 20.71A1.30 1.30 0 0 1 13.08 21.44A9.50 9.50 0 0 1 10.92 21.44A1.30 1.30 0 0 1 9.90 20.71L9.06 18.96A1.65 1.65 0 0 0 7.44 18.02L5.51 18.17A1.30 1.30 0 0 1 4.36 17.65A9.50 9.50 0 0 1 3.29 15.79A1.30 1.30 0 0 1 3.41 14.53L4.51 12.94A1.65 1.65 0 0 0 4.51 11.06L3.41 9.47A1.30 1.30 0 0 1 3.29 8.21A9.50 9.50 0 0 1 4.36 6.35A1.30 1.30 0 0 1 5.51 5.83L7.44 5.98A1.65 1.65 0 0 0 9.06 5.04L9.90 3.29A1.30 1.30 0 0 1 10.92 2.56Z"
+          />
+          <circle cx="12" cy="12" r="3.25" />
+        </svg>
+        <span class="droplet-gloss" aria-hidden="true"></span>
+      </button>
+      <span class="trigger-tooltip" aria-hidden="true">Cài đặt</span>
+    </header>
+
+    <main id="app-canvas" class="canvas" aria-label="Không gian chính"></main>
+
+    <div id="settings-backdrop" class="modal-backdrop" data-state="closed" aria-hidden="true">
+      <span id="modal-ripple" class="modal-ripple" aria-hidden="true"></span>
+      <section
+        id="settings-modal"
+        class="settings-window liquid-panel liquid-floating-window"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        data-state="closed"
+        data-liquid
+      >
+        <span class="droplet-rim-3d" aria-hidden="true"></span>
+        <span class="droplet-shell" aria-hidden="true">
+          <span class="water-dome"></span>
+          <span class="liquid-shine"></span>
+          <span class="liquid-sheen"></span>
+        </span>
+        <div class="window-header">
+          <h2 id="settings-title" class="window-title">Cài đặt</h2>
+          <button
+            type="button"
+            id="settings-close"
+            class="liquid-btn close-btn"
+            data-liquid
+            data-pudding
+            data-magnetic
+            aria-label="Đóng cài đặt"
+          >
+            <span class="droplet-rim-3d" aria-hidden="true"></span>
+            <span class="droplet-shell" aria-hidden="true">
+              <span class="water-dome"></span>
+              <span class="liquid-shine"></span>
+              <span class="liquid-sheen"></span>
+            </span>
+            <svg
+              class="close-icon"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 7L17 17" />
+              <path d="M17 7L7 17" />
+            </svg>
+            <span class="droplet-gloss" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="window-body">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span id="theme-label" class="setting-label">Giao diện</span>
+              <span id="theme-status-text" class="setting-desc">Chế độ Sáng</span>
+            </div>
+
+            <button
+              type="button"
+              id="theme-toggle"
+              class="daynight-switch"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="theme-label"
+              data-liquid
+              data-pudding
+            >
+              <span class="water-dome" aria-hidden="true"></span>
+              <span class="liquid-shine" aria-hidden="true"></span>
+              <span class="daynight-backdrop" aria-hidden="true">
+                <svg class="daynight-clouds" viewBox="0 0 88 40" fill="none" focusable="false">
+                  <path
+                    d="M48.50 20.00A3.50 3.50 0 1 1 49.14 13.06A4.80 4.80 0 0 1 58.32 12.59A3.80 3.80 0 1 1 59.50 20.00Z"
+                    fill="#FFFFFF"
+                    fill-opacity="0.52"
+                  />
+                  <path
+                    d="M56.00 31.20A4.40 4.40 0 1 1 56.90 22.49A6.40 6.40 0 0 1 69.27 21.59A5.00 5.00 0 1 1 71.20 31.20Z"
+                    fill="#FFFFFF"
+                    fill-opacity="0.92"
+                  />
+                </svg>
+                <svg class="daynight-stars" viewBox="0 0 88 40" fill="none" focusable="false">
+                  <path
+                    class="star-1"
+                    d="M20.00 10.30Q20.85 13.65 24.20 14.50Q20.85 15.35 20.00 18.70Q19.15 15.35 15.80 14.50Q19.15 13.65 20.00 10.30Z"
+                    fill="#F5F5F7"
+                  />
+                  <path
+                    class="star-2"
+                    d="M34.50 21.90Q35.15 24.35 37.60 25.00Q35.15 25.65 34.50 28.10Q33.85 25.65 31.40 25.00Q33.85 24.35 34.50 21.90Z"
+                    fill="#F5F5F7"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    class="star-3"
+                    d="M28.00 9.30Q28.48 11.02 30.20 11.50Q28.48 11.98 28.00 13.70Q27.52 11.98 25.80 11.50Q27.52 11.02 28.00 9.30Z"
+                    fill="#F5F5F7"
+                    fill-opacity="0.82"
+                  />
+                  <circle cx="14.2" cy="24.2" r="1.05" fill="#F5F5F7" fill-opacity="0.62" />
+                  <circle cx="40.8" cy="14.2" r="0.95" fill="#F5F5F7" fill-opacity="0.54" />
+                </svg>
+              </span>
+              <span class="daynight-thumb" aria-hidden="true">
+                <span class="daynight-halo halo-1"></span>
+                <span class="daynight-halo halo-2"></span>
+                <span class="daynight-orb">
+                  <span class="orb-gloss" aria-hidden="true"></span>
+                  <svg
+                    class="orb-sun-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="12" cy="12" r="4.2" />
+                    <path d="M12 3V5.2M12 18.8V21M3 12H5.2M18.8 12H21M5.64 5.64L7.2 7.2M16.8 16.8L18.36 18.36M18.36 5.64L16.8 7.2M7.2 16.8L5.64 18.36" />
+                  </svg>
+                  <span class="moon-crater crater-1"></span>
+                  <span class="moon-crater crater-2"></span>
+                  <span class="moon-crater crater-3"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="setting-group student-section" aria-labelledby="student-section-title">
+            <div class="student-header">
+              <div class="student-header-left">
+                <span id="student-section-title" class="setting-label">Lớp</span>
+                <span id="student-count" class="setting-desc">11A7 · 43 học sinh</span>
+              </div>
+              <button
+                type="button"
+                id="student-search-trigger"
+                class="student-search-trigger"
+                aria-label="Tìm kiếm học sinh"
+                aria-expanded="false"
+                aria-controls="student-search-panel"
+              >
+                <svg
+                  class="search-icon"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="10.8" cy="10.8" r="6.3" />
+                  <path d="M15.5 15.5L20 20" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="class-bar">
+              <div id="class-tabs" class="class-tabs" role="tablist" aria-label="Danh sách nhóm lớp"></div>
+              <button
+                type="button"
+                id="class-add-trigger"
+                class="class-add-pill"
+                aria-expanded="false"
+                aria-controls="class-add-form"
+                aria-label="Thêm nhóm lớp mới"
+              >
+                <span>+ Lớp mới</span>
+              </button>
+            </div>
+
+            <form id="class-add-form" class="class-add-form" data-open="false" autocomplete="off" hidden>
+              <input
+                type="text"
+                id="class-name-input"
+                class="student-input class-name-input"
+                placeholder="Tên nhóm / lớp mới (VD: 11A8)..."
+                maxlength="28"
+                aria-label="Tên nhóm lớp mới"
+              />
+              <button type="submit" id="class-save-btn" class="student-add-btn">
+                <span>Tạo</span>
+              </button>
+              <button type="button" id="class-cancel-btn" class="class-cancel-btn" aria-label="Hủy tạo lớp">
+                <span>Hủy</span>
+              </button>
+            </form>
+
+            <form id="student-add-form" class="student-add-form" autocomplete="off">
+              <input
+                type="text"
+                id="student-name-input"
+                class="student-input"
+                placeholder="Nhập họ và tên học sinh..."
+                maxlength="60"
+                aria-label="Tên học sinh mới"
+              />
+              <button
+                type="submit"
+                id="student-add-btn"
+                class="student-add-btn"
+                aria-label="Thêm học sinh"
+              >
+                <span>Thêm</span>
+              </button>
+            </form>
+
+            <div id="student-search-panel" class="student-search-panel" data-open="false" hidden>
+              <div class="student-search-box">
+                <svg
+                  class="search-box-icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.8" cy="10.8" r="6.3" />
+                  <path d="M15.5 15.5L20 20" />
+                </svg>
+                <input
+                  type="text"
+                  id="student-search-input"
+                  class="student-search-input"
+                  placeholder="Tìm tên hoặc STT học sinh..."
+                  maxlength="60"
+                  autocomplete="off"
+                  aria-label="Tìm kiếm học sinh theo tên hoặc STT"
+                />
+                <button
+                  type="button"
+                  id="student-search-clear"
+                  class="student-search-clear"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  hidden
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M7 7L17 17M17 7L7 17" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <ol id="student-list" class="student-list" aria-label="Danh sách học sinh"></ol>
+          </div>
+        </div>
+        <span class="droplet-gloss" aria-hidden="true"></span>
+      </section>
+    </div>
+
+    <div id="confirm-backdrop" class="confirm-backdrop" data-state="closed" aria-hidden="true">
+      <span id="confirm-ripple" class="modal-ripple confirm-ripple" aria-hidden="true"></span>
+      <section
+        id="confirm-dialog"
+        class="confirm-dialog liquid-panel liquid-floating-window"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+        aria-describedby="confirm-message"
+        data-state="closed"
+        data-liquid
+      >
+        <span class="droplet-rim-3d" aria-hidden="true"></span>
+        <span class="droplet-shell" aria-hidden="true">
+          <span class="water-dome"></span>
+          <span class="liquid-shine"></span>
+          <span class="liquid-sheen"></span>
+        </span>
+        <div class="confirm-body">
+          <h3 id="confirm-title" class="confirm-title">Xác nhận xóa</h3>
+          <p id="confirm-message" class="confirm-message"></p>
+        </div>
+        <div class="confirm-actions">
+          <button type="button" id="confirm-cancel-btn" class="confirm-btn confirm-cancel-btn" data-pudding>
+            <span>Hủy</span>
+          </button>
+          <button type="button" id="confirm-accept-btn" class="confirm-btn confirm-accept-btn" data-pudding>
+            <span>Xóa</span>
+          </button>
+        </div>
+        <span class="droplet-gloss" aria-hidden="true"></span>
+      </section>
+    </div>
+
+    <div id="cursor-stage" class="cursor-stage" data-active="false" aria-hidden="true">
+      <span id="cursor-caustic" class="cursor-caustic"></span>
+    </div>
+  </body>
+</html>
